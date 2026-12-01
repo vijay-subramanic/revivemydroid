@@ -1,0 +1,7 @@
+# Sony Xperia.
+com.sonyericsson.idd.agent           # [telemetry] IDD agent: usage and diagnostics upload
+com.sonymobile.anondata              # [telemetry] Anonymous usage data
+com.sonymobile.getmore.client        # [ads] "What's new" app suggestions
+com.sonymobile.retaildemo            # [preload] Retail demo
+com.sonymobile.support               # [preload] Support
+com.sonymobile.xperiatransfermobile  # [optional] Xperia Transfer

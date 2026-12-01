@@ -1,0 +1,9 @@
+# Facebook system preloads shipped by many OEMs (Samsung, Xiaomi, Oppo, Vivo, Motorola, LG, ...).
+# The three services below have no UI and run whether or not you use Facebook. The Facebook app itself
+# keeps working without them if you install it from the Play Store.
+com.facebook.appmanager        # [preload] Facebook App Manager: downloads and updates Facebook apps in the background
+com.facebook.services          # [preload] Facebook Services: background jobs for the preinstalled Facebook apps
+com.facebook.system            # [preload] Facebook App Installer: installs Facebook apps on first boot
+com.facebook.katana            # [optional] Facebook (preinstalled copy)
+com.facebook.orca              # [optional] Messenger (preinstalled copy)
+com.instagram.android          # [optional] Instagram (preinstalled copy)

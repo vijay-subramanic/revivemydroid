@@ -1,0 +1,35 @@
+# Google apps that ship on most phones but that the phone works fine without. Play Services
+# (com.google.android.gms), Services Framework (gsf) and the Play Store are not here: droidclean refuses
+# the first two and warns on the store.
+com.google.android.feedback                    # [telemetry] Market Feedback Agent: sends crash reports for Play apps
+com.google.android.partnersetup                # [preload] Google Partner Setup: OEM/carrier bundle configuration after setup
+com.google.android.apps.tachyon                # [optional] Google Meet (was Duo)
+com.google.android.videos                      # [media] Google TV / Play Movies
+com.google.android.music                       # [media] Google Play Music (discontinued)
+com.google.android.apps.youtube.music          # [media] YouTube Music
+com.google.android.youtube                     # [media] YouTube
+com.google.android.apps.docs                   # [optional] Google Drive
+com.google.android.apps.photos                 # [optional] Google Photos: backs up in the background
+com.google.android.apps.maps                   # [optional] Google Maps
+com.google.android.gm                          # [optional] Gmail
+com.google.android.apps.books                  # [media] Google Play Books
+com.google.android.apps.magazines              # [media] Google News
+com.google.android.apps.podcasts               # [media] Google Podcasts (discontinued)
+com.google.android.apps.subscriptions.red      # [optional] Google One
+com.google.android.apps.wellbeing              # [optional] Digital Wellbeing: tracks app usage all day
+com.google.android.googlequicksearchbox        # [assistant] Google app: Search, Assistant, Discover feed, "Hey Google"
+com.google.android.apps.googleassistant        # [assistant] Assistant Go (low-end phones)
+com.google.ar.core                             # [optional] Google Play Services for AR
+com.google.android.printservice.recommendation # [optional] Print service recommendations
+com.android.bips                               # [optional] Default print service
+com.google.android.marvin.talkback             # [optional] Android Accessibility Suite (TalkBack, Select to Speak)
+com.google.android.apps.nbu.files              # [optional] Files by Google: may be the only file manager on the phone
+com.google.android.keep                        # [optional] Google Keep
+com.google.android.apps.fitness                # [optional] Google Fit
+com.google.android.projection.gearhead         # [optional] Android Auto
+com.google.android.apps.walletnfcrel           # [optional] Google Wallet: tap-to-pay stops without it
+com.google.android.apps.chromecast.app         # [optional] Google Home
+# com.android.printspooler                     # [caution] Print Spooler: apps that offer Print crash without it
+# com.google.android.apps.turbo                # [caution] Device Health Services: adaptive battery and charging predictions
+# com.google.android.as                        # [caution] Android System Intelligence: Live Caption, smart text selection, app suggestions
+# com.google.android.apps.restore              # [caution] Restore: needed to restore a backup onto this phone later

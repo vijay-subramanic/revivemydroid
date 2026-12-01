@@ -1,0 +1,8 @@
+{
+ "name": "private-dns-adguard",
+ "description": "Opt-in: system-wide ad and tracker blocking through AdGuard's DNS (Android 9+). Doesn't block YouTube ads. Skip it if your router already filters DNS (Pi-hole, AdGuard Home): Private DNS goes around it.",
+ "settings": [
+  {"ns": "global", "key": "private_dns_specifier", "value": "dns.adguard-dns.com", "min_sdk": 28, "why": "AdGuard's ad-blocking resolver"},
+  {"ns": "global", "key": "private_dns_mode", "value": "hostname", "min_sdk": 28, "why": "use that resolver for every app, over DNS-over-TLS"}
+ ]
+}

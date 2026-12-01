@@ -1,0 +1,6 @@
+# Motorola (near-stock Android plus Moto apps).
+com.motorola.demo                    # [preload] Retail demo mode
+com.motorola.help                    # [preload] Moto Help
+com.motorola.moto                    # [optional] Moto app: gestures (chop for torch, twist for camera) live here
+com.motorola.timeweatherwidget       # [optional] Time and weather widget
+# com.motorola.ccc.ota               # [caution] System updates

@@ -1,0 +1,15 @@
+# Huawei / Honor on EMUI and MagicOS.
+com.huawei.bd                        # [telemetry] HwUE / user experience big-data collection
+com.huawei.android.tips              # [preload] Tips
+com.huawei.appmarket                 # [store] AppGallery (Huawei's apps stop updating)
+com.huawei.browser                   # [optional] Huawei Browser
+com.huawei.himovie.overseas          # [media] Huawei Video
+com.huawei.music                     # [media] Huawei Music
+com.huawei.hicloud                   # [cloud] Huawei Cloud
+com.huawei.intelligent               # [oem-dup] HiBoard feed page
+com.huawei.gameassistant             # [games] Game Suite
+com.huawei.wallet                    # [optional] Huawei Wallet
+com.huawei.health                    # [optional] Huawei Health
+# com.huawei.android.hwouc           # [caution] System update (OUC): no more firmware updates
+# com.huawei.android.thememanager    # [caution] Themes: wallpaper and lock-screen settings can break
+# com.huawei.hiview                  # [caution] HiView: diagnostics, but some Settings screens rely on it

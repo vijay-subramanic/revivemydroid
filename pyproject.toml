@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revivemydroid"
+dynamic = ["version"]
+description = "Debloat and speed up old Android phones and tablets over ADB. No root, nothing uninstalled, one-line restore."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["adb-shell>=0.4.4", "rsa>=4.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[project.scripts]
+droidclean = "revivemydroid.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vijay-subramanic/revivemydroid"
+
+[tool.setuptools]
+packages = ["revivemydroid"]
+
+[tool.setuptools.dynamic]
+version = {attr = "revivemydroid.__version__"}
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Revive Home</string>
+    <string name="search_hint">Search apps</string>
+    <string name="dock_add">Add to dock</string>
+    <string name="dock_remove">Remove from dock</string>
+    <string name="app_info">App info</string>
+</resources>

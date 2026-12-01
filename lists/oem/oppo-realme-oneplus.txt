@@ -1,0 +1,20 @@
+# Oppo ColorOS, Realme UI and OnePlus OxygenOS (12+ shares ColorOS's base). HeyTap is the shared services brand.
+com.nearme.statistics.rom            # [telemetry] ColorOS usage statistics
+com.oplus.statistics.rom             # [telemetry] ColorOS usage statistics (newer)
+net.oneplus.odm                      # [telemetry] OnePlus device manager: device analytics upload
+com.oneplus.opbugreportlite          # [telemetry] OnePlus bug report
+com.heytap.pictorial                 # [ads] Lock screen magazine
+com.heytap.market                    # [store] App Market (also pushes suggestions)
+com.oppo.market                      # [store] App Market (older ColorOS)
+com.heytap.themestore                # [store] Theme Store
+com.heytap.browser                   # [optional] Browser
+com.heytap.cloud                     # [cloud] HeyTap Cloud
+com.nearme.gamecenter                # [games] Game Center
+com.coloros.gamespaceui              # [games] Game Space
+com.oplus.games                      # [games] Games (newer)
+com.coloros.assistantscreen          # [oem-dup] Smart Assistant feed page
+com.coloros.phonemanager             # [oem-dup] Phone Manager (cleaner)
+com.coloros.weather2                 # [optional] Weather
+net.oneplus.forums                   # [optional] OnePlus Community
+# com.heytap.mcs                     # [caution] HeyTap push service: notifications from Oppo/Realme apps stop
+# com.heytap.usercenter              # [caution] HeyTap account: sign-in for cloud, themes and the store

@@ -1,0 +1,34 @@
+# Xiaomi / Redmi / POCO on MIUI and HyperOS. Never disable com.miui.securitycenter: MIUI does not boot
+# without it (droidclean refuses it).
+com.miui.analytics                   # [telemetry] MIUI Analytics
+com.miui.msa.global                  # [ads] MSA (MIUI System Ads): the ads inside system apps
+com.miui.systemAdSolution            # [ads] System ad solution (China ROMs)
+com.xiaomi.joyose                    # [telemetry] Joyose: cloud-controlled performance and usage reporting
+com.miui.daemon                      # [telemetry] MIUI daemon: collects usage statistics
+com.miui.bugreport                   # [telemetry] Feedback / bug report
+com.miui.hybrid                      # [ads] Quick Apps: web apps pushed from Xiaomi's servers
+com.miui.hybrid.accessory            # [ads] Quick Apps accessory
+com.miui.android.fashiongallery      # [ads] Wallpaper Carousel / Glance: lock-screen content and ads
+com.mi.android.globalminusscreen     # [oem-dup] App Vault (feed page left of the home screen)
+com.miui.personalassistant           # [oem-dup] App Vault (newer MIUI)
+com.miui.cleanmaster                 # [oem-dup] Cleaner: Android manages storage itself
+com.miui.yellowpage                  # [optional] Yellow Pages caller ID
+com.mi.globalbrowser                 # [optional] Mi Browser
+com.miui.videoplayer                 # [media] Mi Video
+com.miui.player                      # [media] Mi Music
+com.xiaomi.mipicks                   # [store] GetApps: Xiaomi's app store (also pushes suggestions)
+com.xiaomi.glgm                      # [games] Games
+com.miui.weather2                    # [optional] Weather
+com.miui.notes                       # [optional] Notes
+com.miui.compass                     # [optional] Compass
+com.miui.fm                          # [optional] FM Radio
+com.miui.cloudservice                # [cloud] Xiaomi Cloud
+com.miui.cloudbackup                 # [cloud] Xiaomi Cloud backup
+com.miui.micloudsync                 # [cloud] Xiaomi Cloud sync
+com.xiaomi.midrop                    # [optional] ShareMe
+com.miui.mishare.connectivity        # [optional] Mi Share
+com.miui.huanji                      # [optional] Mi Mover
+com.mipay.wallet.in                  # [optional] Mi Pay (India)
+com.facemoji.lite.xiaomi             # [optional] Facemoji keyboard (skipped automatically if it is your keyboard)
+# com.xiaomi.mi_connect_service      # [caution] Mi Connect: casting and nearby device features
+# com.miui.backup                    # [caution] Local backup: needed to restore MIUI backups

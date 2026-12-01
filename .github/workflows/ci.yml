@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: pytest -q
+      - name: Every known list parses and none names a core package
+        run: |
+          python - <<'PY'
+          from revivemydroid import discover, safety
+          known = discover.known()
+          bad = [p for p in known if safety.core([p])]
+          assert not bad, f"core packages in lists/: {bad}"
+          print(len(known), "known packages")
+          PY
+
+  launcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+      - run: ./gradlew --no-daemon assembleDebug
+        working-directory: launcher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revive-home-debug
+          path: launcher/app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,7 @@
+{
+  "device": "<Brand> <Model> (<ro.product.device>), <region>",
+  "android": "<version> (SDK <n>)",
+  "skin": "<One UI 3.1 / MIUI 12.5 / ...>",
+  "build": "<ro.build.display.id>",
+  "notes": "<one line: what was disabled, what was kept and why, anything the firmware refused or re-enabled>"
+}

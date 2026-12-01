@@ -1,0 +1,37 @@
+name: Device list
+description: Share a tested debloat list for a phone or tablet
+labels: [device-list]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Brand, model, and `ro.product.device` (from `droidclean connect`)
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and skin
+      placeholder: Android 11 (SDK 30), One UI 3.1
+    validations:
+      required: true
+  - type: textarea
+    id: list
+    attributes:
+      label: debloat.txt
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: droidclean report (optional)
+      description: The before/after table
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checked after one reboot
+      options:
+        - label: Calls, SMS, camera, keyboard, Wi-Fi, Bluetooth and Play Store work
+          required: true

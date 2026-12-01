@@ -1,0 +1,11 @@
+# Device backups hold your package list, settings and properties: keep them out of git.
+backups/
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.png
+!docs/**/*.png
+.DS_Store

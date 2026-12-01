@@ -1,0 +1,59 @@
+# Samsung One UI / Samsung Experience. Names stable across One UI 1-6; not every phone has all of them.
+com.samsung.android.dqagent                 # [telemetry] Device Quality Agent: uploads device quality diagnostics
+com.sec.android.diagmonagent                # [telemetry] Diagnostic monitoring agent
+com.samsung.android.rubin.app               # [telemetry] Customization Service: builds a usage profile for "personalised" content
+com.samsung.android.ipsgeofence             # [telemetry] Visit In: geofencing for location-based promotions
+com.aura.oobe.samsung                       # [ads] AppCloud (ironSource Aura): pushes "suggested" app installs
+com.aura.oobe.samsung.gl                    # [ads] AppCloud (ironSource Aura), global variant
+com.samsung.android.app.tips                # [preload] Tips
+com.samsung.android.kidsinstaller           # [preload] Samsung Kids installer
+com.samsung.android.app.watchmanagerstub    # [preload] Galaxy Wearable stub (installs the real app when a watch pairs)
+com.samsung.android.app.spage               # [oem-dup] Samsung Free / Bixby Home feed page left of the home screen
+com.samsung.android.bixby.agent             # [assistant] Bixby Voice
+com.samsung.android.bixby.wakeup            # [assistant] Bixby wake-up ("Hi Bixby")
+com.samsung.android.bixby.service           # [assistant] Bixby service
+com.samsung.android.app.settings.bixby      # [assistant] Bixby settings
+com.samsung.android.bixbyvision.framework   # [assistant] Bixby Vision framework
+com.samsung.android.visionintelligence      # [assistant] Bixby Vision
+com.samsung.android.app.routines            # [optional] Bixby Routines / Modes and Routines
+com.samsung.android.ardrawing               # [optional] AR Doodle
+com.samsung.android.aremoji                 # [optional] AR Emoji
+com.samsung.android.arzone                  # [optional] AR Zone
+com.samsung.android.game.gamehome           # [games] Game Launcher
+com.samsung.android.game.gametools          # [games] Game Tools overlay
+com.sec.android.app.sbrowser                # [optional] Samsung Internet
+com.samsung.android.email.provider          # [optional] Samsung Email
+com.samsung.android.calendar                # [optional] Samsung Calendar
+com.sec.android.app.voicenote               # [optional] Voice Recorder
+com.samsung.android.voc                     # [optional] Samsung Members
+com.samsung.android.scloud                  # [cloud] Samsung Cloud
+com.sec.android.easyMover                   # [optional] Smart Switch
+com.samsung.android.smartswitchassistant    # [optional] Smart Switch assistant
+com.samsung.android.samsungpass             # [optional] Samsung Pass: autofill of saved passwords stops
+com.samsung.android.spay                    # [optional] Samsung Pay / Wallet
+com.samsung.android.spayfw                  # [optional] Samsung Pay framework
+com.sec.android.app.samsungapps             # [store] Galaxy Store: Samsung's own apps stop updating
+com.samsung.android.themestore              # [store] Galaxy Themes
+com.samsung.android.stickercenter           # [optional] Sticker center
+com.samsung.android.app.reminder            # [optional] Reminder
+com.samsung.android.app.notes               # [optional] Samsung Notes
+com.samsung.android.forest                  # [optional] Digital Wellbeing (Samsung)
+com.sec.android.daemonapp                   # [optional] Weather service behind the weather widget
+com.samsung.android.service.livedrawing     # [optional] Live message
+com.samsung.android.mateagent               # [optional] Galaxy Friends
+com.samsung.android.svoiceime               # [optional] Samsung voice input
+com.samsung.android.mdecservice             # [optional] Call & text on other devices
+com.samsung.android.app.sharelive           # [optional] Quick Share
+com.samsung.android.oneconnect              # [optional] SmartThings
+com.samsung.android.beaconmanager           # [optional] SmartThings beacon manager
+com.samsung.knox.securefolder               # [optional] Secure Folder: anything inside it becomes unreachable
+com.microsoft.skydrive                      # [optional] OneDrive (Samsung preload)
+com.linkedin.android                        # [optional] LinkedIn (Samsung preload)
+com.netflix.partner.activation              # [preload] Netflix partner activation helper
+com.netflix.mediaclient                     # [media] Netflix (preinstalled copy)
+# com.samsung.android.lool                  # [caution] Device Care: battery and storage settings screens break without it
+# com.samsung.android.game.gos              # [caution] Game Optimizing Service: protected on newer firmware, games may stutter or refuse to start
+# com.samsung.android.fmm                   # [caution] Find My Mobile: you lose remote locate/wipe
+# com.samsung.android.mobileservice         # [caution] Samsung Experience Service: Samsung account features need it
+# com.sec.android.app.billing               # [caution] Samsung Checkout: Galaxy Store purchases and some themes
+# com.samsung.android.app.omcagent          # [caution] OMC agent: carrier configuration updates

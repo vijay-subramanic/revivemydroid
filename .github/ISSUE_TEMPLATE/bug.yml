@@ -1,0 +1,24 @@
+name: Bug
+description: Something droidclean did, or refused, that it shouldn't have
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device, Android version and skin
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and its full output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: changes.json (optional)
+      description: From backups/<serial>/<time>/. It lists package names and settings, nothing personal.
+      render: json

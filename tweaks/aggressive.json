@@ -1,0 +1,15 @@
+{
+ "name": "aggressive",
+ "extends": "safe",
+ "description": "The safe profile plus trade-offs: no animations and fewer apps kept in memory. Ask before applying.",
+ "settings": [
+  {"ns": "global", "key": "window_animation_scale", "value": "0", "min_sdk": 17, "why": "no window animations at all"},
+  {"ns": "global", "key": "transition_animation_scale", "value": "0", "min_sdk": 17, "why": "no screen transitions"},
+  {"ns": "global", "key": "animator_duration_scale", "value": "0", "min_sdk": 17, "why": "no in-app animations (a few apps show spinners frozen)"},
+  {"ns": "global", "key": "activity_manager_constants", "value": "max_cached_processes=16", "min_sdk": 26, "max_sdk": 28, "why": "keeps at most 16 cached apps: less memory pressure, more cold starts when switching apps"},
+  {"ns": "global", "key": "cached_apps_freezer", "value": "enabled", "min_sdk": 30, "why": "freezes cached apps so they use no CPU in the background (on by default on many Android 12+ phones)"}
+ ],
+ "device_config": [
+  {"namespace": "activity_manager", "key": "max_cached_processes", "value": "16", "min_sdk": 29, "why": "keeps at most 16 cached apps: less memory pressure, more cold starts when switching apps"}
+ ]
+}

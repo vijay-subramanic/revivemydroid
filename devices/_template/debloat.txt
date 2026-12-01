@@ -1,0 +1,16 @@
+# <Brand> <Model> (<ro.product.device>), <region>, Android <version> (SDK <n>), <skin and version>
+# Build: <ro.build.fingerprint>
+#
+# Apply: droidclean debloat devices/<folder>/debloat.txt      Undo: droidclean restore --only debloat
+# Everything is DISABLED for user 0, not uninstalled. Comment out any line you want to keep.
+#
+# Tested on <date>: applied in batches of 5, then one reboot. Dialer, SMS, camera, keyboard, Wi-Fi,
+# Bluetooth and Play Store checked before and after. Re-enabled by the firmware at boot: <none / list>.
+#
+# Kept on purpose: <packages that look like bloat but aren't, and why>
+
+# --- Telemetry and ads ---
+
+# --- Preloads ---
+
+# --- Removed by choice on the tested phone (others may want these) ---

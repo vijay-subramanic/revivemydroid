@@ -1,0 +1,15 @@
+{
+ "name": "safe",
+ "description": "Changes with no downside beyond what the 'why' says. All settings are restored by `droidclean restore`.",
+ "settings": [
+  {"ns": "global", "key": "window_animation_scale", "value": "0.5", "min_sdk": 17, "why": "halves window animations: the phone feels quicker"},
+  {"ns": "global", "key": "transition_animation_scale", "value": "0.5", "min_sdk": 17, "why": "halves screen transitions"},
+  {"ns": "global", "key": "animator_duration_scale", "value": "0.5", "min_sdk": 17, "why": "halves in-app animations"},
+  {"ns": "global", "key": "wifi_scan_always_enabled", "value": "0", "min_sdk": 18, "why": "stops Wi-Fi scanning for location while Wi-Fi is off (location gets slightly less precise indoors)"},
+  {"ns": "global", "key": "ble_scan_always_enabled", "value": "0", "min_sdk": 23, "why": "stops Bluetooth scanning for location while Bluetooth is off"}
+ ],
+ "actions": [
+  {"id": "trim-caches", "cmd": "pm trim-caches 999G", "min_sdk": 24, "timeout": 300, "why": "clears every app's cache (apps rebuild it; nothing personal is lost)"},
+  {"id": "bg-dexopt", "cmd": "cmd package bg-dexopt-job", "min_sdk": 24, "timeout": 3600, "why": "runs Android's idle-time app compilation now instead of waiting for a charge cycle; can take 5-30 minutes"}
+ ]
+}

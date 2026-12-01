@@ -1,0 +1,15 @@
+# US carrier preloads and the app installers carriers ship. Visual voicemail apps are tagged optional:
+# keep them if you check voicemail in the app.
+com.dti.att                         # [carrier] AT&T Mobile Services Manager (Digital Turbine): installs apps silently
+com.att.dh                          # [carrier] AT&T Device Help
+com.att.myWireless                  # [carrier] myAT&T
+com.att.android.attsmartwifi        # [carrier] AT&T Smart Wi-Fi
+com.vzw.hss.myverizon               # [carrier] My Verizon
+com.vcast.mediamanager              # [carrier] Verizon Cloud
+com.asurion.android.verizon.vms     # [carrier] Verizon Digital Secure
+com.motricity.verizon.ssodownloadable # [carrier] Verizon login (SSO) helper
+com.verizon.messaging.vzmsgs        # [optional] Verizon Message+
+com.tmobile.pr.mytmobile            # [carrier] T-Mobile app
+com.tmobile.pr.adapt                # [telemetry] T-Mobile Adapt: network diagnostics collection
+com.tmobile.services.nameid         # [optional] T-Mobile Name ID (caller ID)
+com.tmobile.vvm.application         # [optional] T-Mobile Visual Voicemail

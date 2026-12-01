@@ -1,0 +1,9 @@
+# Vivo / iQOO on Funtouch OS and OriginOS.
+com.vivo.appstore                    # [store] V-Appstore (also pushes suggestions)
+com.bbk.theme                        # [store] Themes
+com.vivo.browser                     # [optional] Browser
+com.vivo.easyshare                   # [optional] EasyShare
+com.vivo.assistant                   # [assistant] Jovi assistant
+com.vivo.hiboard                     # [oem-dup] Jovi feed page
+com.bbk.cloud                        # [cloud] vivoCloud
+com.vivo.website                     # [optional] vivo.com shortcut

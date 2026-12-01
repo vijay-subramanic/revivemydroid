@@ -1,0 +1,7 @@
+# LG UX (LG stopped making phones in 2021; many are still in use).
+com.lge.mlt                          # [telemetry] MLT: logging and diagnostics upload
+com.lge.qhelp                        # [preload] Quick Help
+com.lge.smartworld                   # [store] SmartWorld
+com.lge.lgworld                      # [store] LG World
+com.lge.qmemoplus                    # [optional] QuickMemo+
+com.lge.sizechangable.weather        # [optional] Weather widget
