@@ -8,14 +8,14 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    # The official images: setup-python no longer has 3.9 for current Ubuntu runners.
+    container: python:${{ matrix.python }}-slim
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
       - run: pip install -e '.[dev]'
       - run: ruff check .
       - run: pytest -q
@@ -37,8 +37,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+      # The runner ships an Android SDK with accepted licences ($ANDROID_HOME); the Android Gradle
+      # plugin downloads the platform and build tools it is missing.
       - run: ./gradlew --no-daemon assembleDebug
         working-directory: launcher
       - uses: actions/upload-artifact@v4
