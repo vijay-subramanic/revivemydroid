@@ -18,7 +18,7 @@ def _dev(a):
 
 
 def _session(a, dev):
-    return Session.latest(backups_root(a.backups), dev.serial)
+    return Session.latest(backups_root(a.backups), dev.device_id)
 
 
 def cmd_connect(a):
@@ -108,7 +108,7 @@ def repo_apk() -> Path:
 def cmd_bench(a):
     root = backups_root(a.backups)
     if a.action == "compare":
-        dev_serial = a.serial or (None if a.before and a.after else _dev(a).serial)
+        dev_serial = None if a.before and a.after else _dev(a).device_id
         sessions = Session.all(root, dev_serial) if dev_serial else []
         b = Path(a.before) if a.before else bench.find(sessions, "before")
         af = Path(a.after) if a.after else bench.find(sessions, "after")
@@ -132,9 +132,9 @@ def cmd_restore(a):
     if a.record:
         sessions = [Session(Path(a.record))]
     elif a.all:
-        sessions = Session.all(root, dev.serial)
+        sessions = Session.all(root, dev.device_id)
     else:
-        sessions = [Session.latest(root, dev.serial)]
+        sessions = [Session.latest(root, dev.device_id)]
     if not restore.restore(dev, sessions, a.only, a.dry_run) and not a.dry_run:
         print("Nothing left to restore in that record.")
 
@@ -146,8 +146,8 @@ def cmd_report(a):
         sessions = [s]
     else:
         dev = _dev(a)
-        sessions = Session.all(root, dev.serial)
-        s = Session.latest(root, dev.serial)
+        sessions = Session.all(root, dev.device_id)
+        s = Session.latest(root, dev.device_id)
     md = report.build(s, sessions)
     (s.path / "REPORT.md").write_text(md)
     print(md)

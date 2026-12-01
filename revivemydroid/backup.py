@@ -10,7 +10,7 @@ from .record import Session
 
 def backup(dev: Device, root: Path) -> Session:
     info = device_info(dev)
-    s = Session.create(root, dev.serial)
+    s = Session.create(root, dev.device_id)
     s.write_json("session.json", info)
     snapshots = {
         "getprop.txt": "getprop",

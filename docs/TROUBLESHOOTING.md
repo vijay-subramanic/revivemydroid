@@ -40,3 +40,30 @@ client instead.
 Try a different USB cable or port, preferably a data cable straight into the computer. droidclean waits
 for the device and re-sends a command whose connection dropped (never `reboot`), but a cable that drops
 every minute will still make a session painful.
+
+## The adb server keeps dying on macOS
+
+If `adb devices` comes back empty a second after `daemon started successfully`, and the server log
+(`$TMPDIR/adb.$(id -u).log`) ends in `libunwind: stepWithCompactEncoding - invalid compact unwind
+encoding` or `adb server killed by remote request`, the adb server is crashing in its mDNS or macOS USB
+code. Turn both off, then restart it:
+
+```sh
+export ADB_MDNS=0 ADB_MDNS_AUTO_CONNECT=0 ADB_LIBUSB=1
+adb kill-server; adb start-server
+```
+
+Android Studio also starts and stops its own adb server: quit it while droidclean is running.
+
+## Wireless debugging keeps turning itself off
+
+Android switches Wireless debugging off when the phone drops off Wi-Fi, which a locked phone in power
+saving does every so often, and opens it again on a new port. Keep the screen on and unlocked, or use a
+USB cable.
+
+## An app starts slower after the cleanup
+
+Check whether it was updated during the session (`droidclean sh "dumpsys package <pkg> | grep
+lastUpdateTime"`). An updated app runs uncompiled until Android's idle-time optimisation reaches it, which
+can take a day. `droidclean sh "cmd package compile -m speed-profile -f <pkg>"` compiles it now; measure
+again afterwards.

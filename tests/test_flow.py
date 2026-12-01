@@ -211,3 +211,12 @@ def test_tweak_action_survives_dropped_connection(dev, session, monkeypatch):
     lines = tweaks.apply(dev, session, tweaks.load("safe"))
     assert any("lost the connection" in ln for ln in lines)
     assert dev.settings["global"]["window_animation_scale"] == "0.5"
+
+
+def test_sessions_follow_the_phone_not_the_connection(dev, session, tmp_path):
+    dev.props["ro.serialno"] = "ZX42"
+    dev._props = None
+    from revivemydroid.backup import backup as do_backup
+    s1 = do_backup(dev, tmp_path / "b")
+    dev.serial = "192.168.1.5:41234"  # same phone, now over Wireless debugging
+    assert Session.latest(tmp_path / "b", dev.device_id).path == s1.path

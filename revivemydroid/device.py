@@ -10,6 +10,7 @@ do not pass the exit status through) behave the same.
 """
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import shutil
@@ -99,6 +100,13 @@ class Device:
         return self._props.get(name, "")
 
     @property
+    def device_id(self) -> str:
+        """The phone's own serial number. Backups are filed under it, so a phone keeps its sessions whether it
+        is reached over USB (`ZX1234`), Wireless debugging (`192.168.1.5:41234`, a new port every time) or
+        `adb tcpip` (`192.168.1.5:5555`)."""
+        return self.getprop("ro.serialno") or self.getprop("ro.boot.serialno") or self.serial
+
+    @property
     def sdk(self) -> int:
         try:
             return int(self.getprop("ro.build.version.sdk"))
@@ -150,13 +158,15 @@ class AdbDevice(Device):
         # the adb server restarting, the device going `offline` for a moment). Wait for the device and
         # send the command again: the pm, settings and appops commands droidclean sends set a state,
         # so sending one twice does no harm.
-        for attempt in range(3 if retry else 1):
+        attempts = 3 if retry else 1
+        for attempt in range(attempts):
             p = self._adb("shell", cmd, timeout=timeout, check=False)
             if RC_MARK in p.stdout:
                 return p.stdout
-            if attempt < 2:
+            if attempt < attempts - 1:
                 self.reconnect()
-                subprocess.run([self.adb, "-s", self.serial, "wait-for-device"], capture_output=True, timeout=60)
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    subprocess.run([self.adb, "-s", self.serial, "wait-for-device"], capture_output=True, timeout=60)
                 time.sleep(2)
         raise DeviceError((p.stderr or p.stdout).strip() or "adb shell failed")
 
@@ -175,7 +185,8 @@ class AdbDevice(Device):
 
     def reconnect(self) -> None:
         if ":" in self.serial:
-            subprocess.run([self.adb, "connect", self.serial], capture_output=True, timeout=15)
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                subprocess.run([self.adb, "connect", self.serial], capture_output=True, timeout=15)
 
 
 class AdbShellDevice(Device):
@@ -302,7 +313,8 @@ def device_info(dev: Device) -> dict:
         skin = "Fire OS"
     chars = dev.getprop("ro.build.characteristics")
     return {
-        "serial": dev.serial,
+        "serial": dev.device_id,
+        "connection": dev.serial,
         "manufacturer": dev.getprop("ro.product.manufacturer"),
         "brand": dev.getprop("ro.product.brand"),
         "model": dev.getprop("ro.product.model"),
