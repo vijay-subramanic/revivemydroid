@@ -1,0 +1,4 @@
+# Preloads common on phones sold in India (Motorola, Samsung, Xiaomi, Vivo, Oppo, Realme).
+com.glance.lockscreenM          # [ads] Glance: lock-screen content and ads (name trips the lock-screen check: needs --allow-risky)
+com.indus.appstore              # [preload] Indus App Store (PhonePe): preloaded store that pushes app suggestions
+com.inmobi.weather              # [optional] InMobi weather app pushed by Glance on some phones

@@ -47,7 +47,8 @@ def test_dedupe_keeps_order(tmp_path):
                                  "com.android.providers.telephony", "com.android.providers.contacts",
                                  "com.google.android.permissioncontroller", "com.miui.securitycenter",
                                  "com.android.networkstack.tethering", "com.google.android.webview",
-                                 "com.sec.imsservice", "android.ext.services"])
+                                 "com.sec.imsservice", "android.ext.services",
+                                 "com.google.mainline.telemetry", "com.google.mainline.adservices"])
 def test_core_refused(pkg):
     assert safety.core([pkg]) == [pkg]
 

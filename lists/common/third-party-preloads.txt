@@ -1,0 +1,5 @@
+# Third-party apps that OEMs and carriers preinstall. Ordinary apps: ask before disabling.
+com.microsoft.skydrive          # [optional] OneDrive
+com.linkedin.android            # [optional] LinkedIn
+com.netflix.mediaclient         # [media] Netflix (preinstalled copy)
+com.netflix.partner.activation  # [preload] Netflix partner activation helper

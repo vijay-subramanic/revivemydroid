@@ -1,6 +1,25 @@
-# Motorola (near-stock Android plus Moto apps).
-com.motorola.demo                    # [preload] Retail demo mode
-com.motorola.help                    # [preload] Moto Help
-com.motorola.moto                    # [optional] Moto app: gestures (chop for torch, twist for camera) live here
-com.motorola.timeweatherwidget       # [optional] Time and weather widget
-# com.motorola.ccc.ota               # [caution] System updates
+# Motorola (near-stock Android plus Moto apps). Checked on a moto g45 5G, Android 15, India build
+# (V1UGS35H): package contents read with `dumpsys package`, then disabled and the phone checked.
+com.dti.motorola                              # [ads] Digital Turbine app installer: ad attribution and silent "recommended" installs
+com.motorola.demo                             # [preload] Retail demo mode
+com.motorola.help                             # [preload] Moto Help
+com.motorola.genie                            # [preload] Device Help (diagnostics app)
+com.motorola.android.providers.chromehomepage # [preload] Sets Chrome's homepage on first run
+com.motorola.bug2go                           # [telemetry] Bug report uploader (DIAGNOSTIC permission)
+com.motorola.android.nativedropboxagent       # [telemetry] Collects system DropBox logs at boot
+com.motorola.help.extlog                      # [telemetry] Moto Help log collection (READ_LOGS, DUMP)
+com.motorola.wifi.motowifimetrics             # [telemetry] Wi-Fi metrics upload (check-in permission)
+com.motorola.moto                             # [optional] Moto app: gestures (chop for torch, twist for camera) live here
+com.motorola.timeweatherwidget                # [optional] Time and weather widget
+com.motorola.fmplayer                         # [optional] FM Radio app
+com.motorola.android.fmradio                  # [optional] FM Radio service (goes with the app above)
+com.motorola.mobiledesktop                    # [optional] Ready For: desktop mode on a PC, TV or monitor (~90 MB resident)
+com.motorola.mobiledesktop.core               # [optional] Ready For core (goes with the one above)
+com.motorola.motcameradesktop                 # [optional] Ready For camera/webcam
+com.motorola.gamemode                         # [games] Gametime overlay
+com.motorola.livewallpaper3                   # [optional] Moto live wallpapers
+com.motorola.audiorecorder                    # [optional] Recorder
+# com.motorola.motocare                       # [caution] Moto Care: holds brightness and secure-storage permissions; purpose unclear
+# com.motorola.lifetimedata                   # [caution] Usage statistics, but holds MASTER_CLEAR: purpose unclear
+# com.motorola.ccc.ota                        # [caution] System updates
+# com.motorola.securevault                    # [caution] Secure Folder equivalent: anything inside becomes unreachable

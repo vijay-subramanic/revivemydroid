@@ -47,10 +47,6 @@ com.samsung.android.app.sharelive           # [optional] Quick Share
 com.samsung.android.oneconnect              # [optional] SmartThings
 com.samsung.android.beaconmanager           # [optional] SmartThings beacon manager
 com.samsung.knox.securefolder               # [optional] Secure Folder: anything inside it becomes unreachable
-com.microsoft.skydrive                      # [optional] OneDrive (Samsung preload)
-com.linkedin.android                        # [optional] LinkedIn (Samsung preload)
-com.netflix.partner.activation              # [preload] Netflix partner activation helper
-com.netflix.mediaclient                     # [media] Netflix (preinstalled copy)
 # com.samsung.android.lool                  # [caution] Device Care: battery and storage settings screens break without it
 # com.samsung.android.game.gos              # [caution] Game Optimizing Service: protected on newer firmware, games may stutter or refuse to start
 # com.samsung.android.fmm                   # [caution] Find My Mobile: you lose remote locate/wipe

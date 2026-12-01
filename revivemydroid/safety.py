@@ -22,6 +22,8 @@ CORE_RE = re.compile(
     r"|com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata"
     r"|networkstack.*|sdksandbox|captiveportallogin|cellbroadcast.*|webview|trichromelibrary.*|overlay\.modules.*)"
     r"|com\.google\.android\.(gms|gsf)"
+    # Version holders for the Play system update train: ordinary system apps, not APEX files.
+    r"|com\.google\.mainline\..*"
     # OEM framework and security packages the system will not boot or run apps without.
     r"|com\.miui\.(securitycenter|securitycore|core|rom|system)|com\.xiaomi\.(misettings)"
     r"|com\.samsung\.android\.providers\.media|com\.sec\.android\.provider\..*"
