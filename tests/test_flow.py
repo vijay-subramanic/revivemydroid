@@ -196,3 +196,18 @@ def test_mainline_and_overlays(dev, session, tmp_path, capsys):
     assert "Mainline" in crit["com.google.mainline.telemetry"]
     assert "Mainline" in crit["com.google.android.adservices.api"]
     assert not any("auto_generated_rro" in p for grp in ("review", "critical") for p, _ in g[grp])
+
+
+def test_tweak_action_survives_dropped_connection(dev, session, monkeypatch):
+    from revivemydroid.device import DeviceError
+    real = dev.answer
+
+    def flaky(cmd):
+        if cmd.startswith("cmd package bg-dexopt-job"):
+            raise DeviceError("adb: device offline")
+        return real(cmd)
+
+    monkeypatch.setattr(dev, "answer", flaky)
+    lines = tweaks.apply(dev, session, tweaks.load("safe"))
+    assert any("lost the connection" in ln for ln in lines)
+    assert dev.settings["global"]["window_animation_scale"] == "0.5"

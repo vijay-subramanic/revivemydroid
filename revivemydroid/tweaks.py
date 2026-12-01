@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from . import pm
-from .device import Device
+from .device import Device, DeviceError
 from .paths import repo_dir
 from .record import Session
 
@@ -107,7 +107,13 @@ def apply(dev: Device, session: Session, prof: dict, dry_run: bool = False) -> l
             continue
         session.add({"kind": "action", "action": a["id"], "cmd": a["cmd"]})
         print(f"running  {a['cmd']}  ({a.get('why', '')}) ...", flush=True)
-        r = dev.run(a["cmd"], timeout=a.get("timeout", 600))
+        try:
+            # Not re-sent if the connection drops: a job such as bg-dexopt keeps running on the device
+            # without us, and starting it again would only queue it twice.
+            r = dev.run(a["cmd"], timeout=a.get("timeout", 600), retry=False)
+        except DeviceError as e:
+            say(f"lost the connection during  {a['cmd']}  ({e}); the device carries on with it by itself")
+            continue
         tail = (r.out.strip().splitlines() or [""])[-1][:120]
         say(f"ran  {a['cmd']}: {'ok' if r.ok else 'exit ' + str(r.rc)} {tail}".rstrip())
     return lines
